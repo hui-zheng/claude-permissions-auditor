@@ -1,0 +1,11 @@
+{
+  "name": "claude-permissions-auditor",
+  "description": "Audit and sync Claude Code settings.local.json for rule quality, anti-patterns, and worktree drift",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/hui-zheng/claude-permissions-auditor",
+  "keywords": ["permissions", "audit", "settings", "worktree", "security"],
+  "author": {
+    "name": "Hui Zheng"
+  }
+}

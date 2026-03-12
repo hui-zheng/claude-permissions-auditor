@@ -1,0 +1,49 @@
+# .permissions-auditor.yml — Example for a Go microservice project
+# Place this file in your project root alongside .claude/
+
+# Tools your project uses (checked for missing allow rules)
+tools:
+  - name: go
+    description: Go toolchain
+  - name: make
+    description: Build system
+  - name: docker
+    description: Container management
+  - name: kubectl
+    description: Kubernetes CLI
+  - name: gh
+    description: GitHub CLI
+
+# Category ordering for organized settings (optional)
+categories:
+  allow:
+    - name: "Go toolchain"
+      patterns: ["go"]
+    - name: "Build"
+      patterns: ["make"]
+    - name: "Containers"
+      patterns: ["docker"]
+    - name: "Kubernetes"
+      patterns: ["kubectl"]
+    - name: "Git"
+      patterns: ["git"]
+    - name: "GitHub CLI"
+      patterns: ["gh"]
+    - name: "Shell utilities"
+      patterns: ["ls", "wc", "/tmp/"]
+  deny:
+    - name: "Destructive Kubernetes"
+      patterns: ["kubectl delete", "kubectl drain"]
+    - name: "Destructive Docker"
+      patterns: ["docker push", "docker system prune"]
+    - name: "Destructive git"
+      patterns: ["push*--force", "push*origin*main", "push*origin*master"]
+
+# Additional deny gap checks
+deny_gaps:
+  - pattern: "kubectl*delete*namespace"
+    reason: "Deleting a namespace destroys all resources within it"
+  - pattern: "kubectl*--context*prod"
+    reason: "Production cluster operations should require explicit approval"
+  - pattern: "docker push"
+    reason: "Pushing images to registry should be intentional"

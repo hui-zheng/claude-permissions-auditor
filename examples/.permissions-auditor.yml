@@ -1,0 +1,48 @@
+# .permissions-auditor.yml — Example for a Python/dbt project
+# Place this file in your project root alongside .claude/
+
+# Tools your project uses (checked for missing allow rules)
+tools:
+  - name: poetry
+    description: Python dependency management
+  - name: make
+    description: Build system
+  - name: psql
+    description: PostgreSQL CLI
+  - name: gh
+    description: GitHub CLI
+
+# Category ordering for organized settings (optional)
+# Rules in settings.local.json will be checked for proper grouping
+categories:
+  allow:
+    - name: "Build tools"
+      patterns: ["poetry", "make"]
+    - name: "Database"
+      patterns: ["psql"]
+    - name: "Git"
+      patterns: ["git"]
+    - name: "GitHub CLI"
+      patterns: ["gh"]
+    - name: "CI/CD"
+      patterns: ["ci"]
+    - name: "Search & Knowledge"
+      patterns: ["WebSearch", "WebFetch"]
+    - name: "Shell utilities"
+      patterns: ["ls", "wc", "pbcopy", "/tmp/"]
+    - name: "Claude tools"
+      patterns: ["claude", "Skill"]
+  deny:
+    - name: "Destructive build"
+      patterns: ["make clean"]
+    - name: "Destructive database"
+      patterns: ["DROP", "TRUNCATE", "DELETE FROM"]
+    - name: "Destructive git"
+      patterns: ["push*--force", "push*origin*main", "push*origin*master"]
+
+# Additional deny gap checks beyond universal git protections
+deny_gaps:
+  - pattern: "psql.*--host.*prod"
+    reason: "Production database operations should be reviewed"
+  - pattern: "make clean"
+    reason: "Deletes all build artifacts, may require lengthy rebuild"

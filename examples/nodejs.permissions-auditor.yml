@@ -1,0 +1,41 @@
+# .permissions-auditor.yml — Example for a Node.js project
+# Place this file in your project root alongside .claude/
+
+# Tools your project uses (checked for missing allow rules)
+tools:
+  - name: npm
+    description: Node package manager
+  - name: npx
+    description: Node package executor
+  - name: node
+    description: Node.js runtime
+  - name: gh
+    description: GitHub CLI
+
+# Category ordering for organized settings (optional)
+categories:
+  allow:
+    - name: "Package management"
+      patterns: ["npm", "npx", "yarn", "pnpm"]
+    - name: "Runtime"
+      patterns: ["node", "ts-node", "tsx"]
+    - name: "Git"
+      patterns: ["git"]
+    - name: "GitHub CLI"
+      patterns: ["gh"]
+    - name: "Testing"
+      patterns: ["jest", "vitest", "playwright"]
+    - name: "Shell utilities"
+      patterns: ["ls", "wc", "/tmp/"]
+  deny:
+    - name: "Destructive npm"
+      patterns: ["npm publish", "npm unpublish"]
+    - name: "Destructive git"
+      patterns: ["push*--force", "push*origin*main", "push*origin*master"]
+
+# Additional deny gap checks
+deny_gaps:
+  - pattern: "npm publish"
+    reason: "Publishing to npm registry should require explicit approval"
+  - pattern: "rm -rf node_modules"
+    reason: "Deleting node_modules can break in-progress installs"
